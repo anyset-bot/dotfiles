@@ -18,6 +18,9 @@ It clones this repo to `~/dotfiles` and runs `install.sh` from there. Sign in to
 Configs in `home/` are symlinked into `~`, so edits on this Mac show up in `git diff`.
 An existing file that differs is moved to `<file>.backup-<timestamp>` before linking.
 
+The shell is fish (`home/.config/fish/config.fish`); `install.sh` makes it the login shell.
+Claude Code still runs its commands in zsh, so `.zprofile` keeps Homebrew and OrbStack on zsh's PATH.
+
 macOS settings (Dock, Finder, trackpad, languages, Rectangle, login items) live in
 `home/.config/mise/conf.d/macos.toml`. `mise bootstrap macos defaults status` shows any drift.
 

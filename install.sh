@@ -48,6 +48,17 @@ find . \( -type f -o -type l \) -not -name .DS_Store -print0 | while IFS= read -
   ln -s "$src" "$dst"
   echo "   linked ~/$rel"
 done
+# Links to configs this repo no longer has
+find "$HOME" -maxdepth 3 \( -path "$HOME/Library" -o -path "$HOME/.Trash" -o -path "$HOME/Developer.noindex" \) -prune -o \
+  -type l -lname "$DOT/home/*" ! -exec test -e {} \; -print -delete 2>/dev/null |
+  sed "s|^$HOME|   removed stale link ~|" || true
+
+echo "==> Login shell"
+FISH=/opt/homebrew/bin/fish
+if [[ $(dscl . -read ~ UserShell | awk '{print $2}') != "$FISH" ]]; then
+  grep -qx "$FISH" /etc/shells || echo "$FISH" | sudo tee -a /etc/shells >/dev/null
+  chsh -s "$FISH"
+fi
 
 echo "==> mise tools"
 mise install || echo "!! mise install failed for some tools"
