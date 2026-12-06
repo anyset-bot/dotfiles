@@ -21,6 +21,12 @@ An existing file that differs is moved to `<file>.backup-<timestamp>` before lin
 macOS settings (Dock, Finder, trackpad, languages, Rectangle, login items) live in
 `home/.config/mise/conf.d/macos.toml`. `mise bootstrap macos defaults status` shows any drift.
 
+## Manual steps
+
+- Projects live in `~/Developer`, kept out of Spotlight so it doesn't keep re-indexing worktrees and `node_modules`.
+  If it's missing, `install.sh` creates it as a link to `~/Developer.noindex`, a name Spotlight skips.
+  An existing real `~/Developer` folder needs adding in System Settings > Spotlight > Search Privacy; `install.sh` warns until it is.
+
 ## Not tracked
 
 Secrets and keys (`~/.config/gh/hosts.yml`, `~/.config/opencode/service.json`, `~/.ssh/id_*`),

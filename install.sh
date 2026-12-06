@@ -62,6 +62,15 @@ fi
 gh auth status >/dev/null 2>&1 || echo "!! GitHub CLI not signed in: gh auth login"
 [[ -f ~/.ssh/config ]] || echo "!! No ~/.ssh/config: copy it from your other Mac"
 [[ -f ~/.claude/settings.json ]] || echo "!! No Claude Code settings: copy ~/.claude/settings.json from your other Mac"
+# Spotlight re-indexing agent worktrees and node_modules keeps mds busy. It skips folders named *.noindex
+# (.metadata_never_index is ignored), so a new ~/Developer is a link to ~/Developer.noindex.
+if [[ ! -e ~/Developer && ! -L ~/Developer ]]; then
+  mkdir -p ~/Developer.noindex
+  ln -s Developer.noindex ~/Developer
+  echo "   created ~/Developer -> Developer.noindex (Spotlight skips it)"
+fi
+[[ -L ~/Developer ]] || ! mdfind -onlyin ~ 'kMDItemFSName == "Developer"' 2>/dev/null | grep -x "$HOME/Developer" >/dev/null ||
+  echo "!! Spotlight indexes ~/Developer: add it in System Settings > Spotlight > Search Privacy"
 
 echo "==> Installed but not in Brewfile (run './install.sh capture' to keep them)"
 brew bundle cleanup "${TYPES[@]}" --file="$DOT/Brewfile" || true
