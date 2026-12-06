@@ -17,12 +17,14 @@ brew "mise"
 brew "mole"
 brew "python@3.14"
 brew "ripgrep"
+brew "vhs"
 brew "zoxide"
 brew "anomalyco/tap/opencode-v2", trusted: true
 brew "cameroncooke/axe/axe", trusted: true
 brew "posthog/tap/posthog-cli", trusted: true
 cask "1password"
 cask "1password-cli@beta"
+cask "antigravity-cli"
 cask "claude"
 cask "claude-code@latest"
 cask "codex"
@@ -36,5 +38,6 @@ cask "slack"
 cask "tailscale-app"
 cask "telegram"
 cask "visual-studio-code"
+cask "whatsapp"
 mas "CopyClip", id: 595191960
 mas "Xcode", id: 497799835
